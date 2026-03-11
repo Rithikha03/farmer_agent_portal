@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================== -->
+    <!-- LIST PAGE -->
+    <!-- ===================================================== -->
+
+    <template id="custom_individual_list"
+              inherit_id="g2p_registration_portal_base.individual_list">
+
+        <xpath expr="//table/thead/tr" position="replace">
+            <tr>
+                <th>Sr.No.</th>
+                <th>Farmer Name</th>
+                <th>Farmer ID</th>
+                <th>NIC Number</th>
+                <th>Address</th>
+                <th>Last Update</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </xpath>
+
+        <xpath expr="//table/tbody" position="replace">
+
+            <tbody>
+
+                <t t-set="i" t-value="1"/>
+
+                <t t-foreach="individual" t-as="farmer">
+
+                    <tr>
+
+                        <td>
+                            <t t-esc="i"/>
+                        </td>
+
+                        <td>
+                            <t t-esc="farmer.name"/>
+                        </td>
+
+                        <td>
+                            <t t-esc="farmer.farmer_id"/>
+                        </td>
+
+                        <td>
+                            <t t-esc="farmer.nic_number"/>
+                        </td>
+
+                        <td>
+                            <t t-esc="farmer.address"/>
+                        </td>
+
+                        <td>
+                            <t t-esc="farmer.write_date.date()"/>
+                        </td>
+
+                        <td>
+                            <t t-if="farmer.active">
+                                <img src="/g2p_registration_portal_base/static/src/img/active_logo.png"/>
+                            </t>
+                            <t t-else="">
+                                <img src="/g2p_registration_portal_base/static/src/img/inactive_logo.png"/>
+                            </t>
+                        </td>
+
+                        <td>
+                            <a t-attf-href="/portal/registration/individual/update/{{ farmer.id }}">
+                                <button class="view-button">Update</button>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    <t t-set="i" t-value="i + 1"/>
+
+                </t>
+
+            </tbody>
+
+        </xpath>
+
+    </template>
+
+
+    <!-- ===================================================== -->
+    <!-- CREATE PAGE -->
+    <!-- ===================================================== -->
+
+    <template id="custom_individual_create"
+              inherit_id="g2p_registration_portal_base.individual_registrant_form_template">
+        <xpath expr="//form" position="attributes">
+<!--            <attribute name="novalidate">novalidate</attribute>  &lt;!&ndash; prevents browser validating hidden page2 &ndash;&gt;-->
+            <attribute name="id">create_individual_form</attribute>  <!-- consistent ID for JS -->
+        </xpath>
+        <xpath expr="//div[@class='card-body']" position="replace">
+            <div class="card-body" style="padding: 0px;">
+                <div id="demographic" class="s_website_form_rows collapse show">
+                    <!-- PAGE 1 -->
+                    <div id="page1" class="step step-1">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label for="name">Farmer Name</label>
+                                <input type="text" name="name" id="name" class="form-control" required="required" />
+
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="farmer_id">Farmer ID</label>
+                                <input type="text" name="farmer_id" id="farmer_id" class="form-control" required="required" />
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label for="nic_number">NIC Number</label>
+                                <input type="text" name="nic_number" id="nic_number" class="form-control" required="required"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="address">Address</label>
+                                <input name="address" id="address" class="form-control"/>
+                            </div>
+                        </div>
+                        <div
+                                class="card-footer"
+                                style="padding: 20px; text-align: right;"
+                        >
+                            <button
+                                    type="button"
+                                    class="btn btn-outline-primary"
+                                    onclick="location.href = '/portal/registration/individual';"
+                            >
+                                Cancel
+                            </button>
+                            <!--                            <button-->
+                            <!--                                    id="beneficiary_next"-->
+                            <!--                                    type="submit"-->
+                            <!--                                    class="btn btn-primary create-new"-->
+                            <!--                                    onclick="-->
+                            <!--                                                             document.getElementById('page1').style.display = 'none';-->
+                            <!--                                                             document.getElementById('page2').style.display = 'block';-->
+                            <!--                                                             document.getElementById('beneficiary_back').style.display = 'inline-block';-->
+                            <!--                                                             "-->
+                            <!--                            >-->
+                            <!--                                Next-->
+                            <!--                            </button>-->
+
+                            <button
+                                    id="beneficiary_next"
+                                    type="button"
+                                    class="btn btn-primary create-new"
+                            >
+                                Next
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- PAGE 2 -->
+
+                    <div id="page2" style="display:none;">
+
+                        <div class="row">
+
+                            <div class="col-lg-6">
+                                <label>Province</label>
+                                <input type="text" name="region" class="form-control"/>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>District</label>
+                                <input type="text" name="district" class="form-control"/>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+
+                            <div class="col-lg-6">
+                                <label>Birth Place</label>
+                                <input type="text" name="birth_place" class="form-control"/>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>Gender</label>
+                                <select name="gender" class="form-control">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+
+                            <div class="col-lg-6">
+                                <label>Civil Status</label>
+                                <input type="text" name="civil_status" class="form-control"/>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>Birthdate</label>
+                                <input type="date" name="birthdate" class="form-control"/>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+
+<!--                            <div class="col-lg-6">-->
+<!--                                <label>Age Display</label>-->
+<!--                                <input type="text" name="age_display" class="form-control"/>-->
+<!--                            </div>-->
+
+                            <div class="col-lg-6">
+                                <label>Birthdate Not Exact</label>
+                                <select name="birthdate_not_exact" class="form-control">
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+
+                            <div class="col-lg-6">
+                                <label>Occupation</label>
+                                <input type="text" name="occupation" class="form-control"/>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>Income</label>
+                                <input type="number" name="income" class="form-control" required="required"/>
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-3">
+
+                            <div class="col-lg-6">
+                                <label>Phone</label>
+                                <input type="text" name="phone" class="form-control" required="1"/>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label>Email</label>
+                                <input type="email" name="email" class="form-control"/>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-footer" style="padding: 20px; text-align: right;">
+                            <button
+                                    type="button"
+                                    class="btn btn-outline-primary"
+                                    onclick="location.href = '/portal/registration/individual';"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                    id="beneficiary_back"
+                                    type="button"
+                                    class="btn btn-outline-primary me-2"
+                                    onclick="
+                                             document.getElementById('page2').style.display = 'none';
+                                            document.getElementById('page1').style.display = 'block';"
+                            >
+                                Back
+                            </button>
+<!--                            <button id="beneficiary_submit"-->
+<!--                                    type="button"-->
+<!--                                    onclick="validateForm(false);"-->
+<!--                                    class="btn btn-primary create-new">-->
+<!--                                Submit-->
+<!--                            </button>-->
+
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='demographic']" position="after">
+            <script type="text/javascript" src="/farmer_agent_portal/static/src/js/individual_form.js"/>
+        </xpath>
+        <!--    xpath div class card-footer and replace it with empty tag-->
+
+        <!--        <xpath expr="//div[@class='card-footer']" position="replace">-->
+        <!--            <div/>-->
+        <!--        </xpath>-->
+
+    </template>
+
+
+    <!-- ===================================================== -->
+<!-- UPDATE PAGE -->
+<!-- ===================================================== -->
+
+<template id="custom_individual_update"
+          inherit_id="g2p_registration_portal_base.individual_update_form_template">
+
+    <!-- 1. Add novalidate & consistent form id -->
+    <xpath expr="//form" position="attributes">
+        <attribute name="novalidate">novalidate</attribute>
+        <attribute name="id">update_individual_form</attribute>
+    </xpath>
+
+    <!-- 2. Replace the entire accordion + card structure -->
+    <xpath expr="//div[@class='card container-left']" position="replace">
+        <div class="card container-left" style="width: auto; padding: 0px;">
+            <div class="card-body" style="padding: 0px;">
+                <div id="demographic" class="s_website_form_rows collapse show">
+                    <input type="hidden" name="beneficiary_id" t-att-value="beneficiary.id"/>
+
+                    <!-- PAGE 1 -->
+                    <div id="page1" class="step step-1">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label for="name">Farmer Name *</label>
+                                <input type="text" name="name" id="name" class="form-control" required="required"
+                                       t-att-value="beneficiary.name"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="farmer_id">Farmer ID *</label>
+                                <input type="text" name="farmer_id" id="farmer_id" class="form-control" required="required"
+                                       t-att-value="beneficiary.farmer_id"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label for="nic_number">NIC Number *</label>
+                                <input type="text" name="nic_number" id="nic_number" class="form-control" required="required"
+                                       t-att-value="beneficiary.nic_number"/>
+                            </div>
+<!--                            <div class="col-lg-6">-->
+<!--                                <label for="address">Address</label>-->
+<!--                                <input name="address" id="address" class="form-control"-->
+<!--                                    t-esc="beneficiary.address or ''"/>-->
+<!--                            </div>-->
+                            <div class="col-lg-6">
+                             <label for="address">Address</label>
+                             <input type="text" name="address" id="address" class="form-control"
+                               t-att-value="beneficiary.address or ''"/>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer" style="padding: 20px; text-align: right;">
+                            <button type="button" class="btn btn-outline-primary"
+                                    onclick="location.href='/portal/registration/individual';">
+                                Cancel
+                            </button>
+                            <button id="beneficiary_next" type="button" class="btn btn-primary">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 2 -->
+                    <div id="page2" style="display:none;">
+                        <!-- Province / District -->
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label>Province</label>
+                                <input type="text" name="region" class="form-control"
+                                       t-att-value="beneficiary.region.name if beneficiary.region else ''"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>District</label>
+                                <input type="text" name="district" class="form-control"
+                                       t-att-value="beneficiary.district.name if beneficiary.district else ''"/>
+                            </div>
+                        </div>
+
+                        <!-- Birth place + Gender -->
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label>Birth Place</label>
+                                <input type="text" name="birth_place" class="form-control"
+                                       t-att-value="beneficiary.birth_place or ''"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Gender</label>
+                                <select name="gender" class="form-control">
+                                    <option value="">Select</option>
+                                    <option value="male" t-att-selected="beneficiary.gender == 'male'">Male</option>
+                                    <option value="female" t-att-selected="beneficiary.gender == 'female'">Female</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Civil status + Birthdate -->
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label>Civil Status</label>
+                                <input type="text" name="civil_status" class="form-control"
+                                       t-att-value="beneficiary.civil_status or ''"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Birthdate</label>
+                                <input type="date" name="birthdate" class="form-control"
+                                       t-att-value="beneficiary.birthdate"/>
+                            </div>
+                        </div>
+
+                        <!-- Birthdate not exact -->
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label>Birthdate Not Exact</label>
+                                <select name="birthdate_not_exact" class="form-control">
+                                    <option value="">Select</option>
+                                    <option value="yes" t-att-selected="beneficiary.birthdate_not_exact == 'yes'">Yes</option>
+                                    <option value="no"  t-att-selected="beneficiary.birthdate_not_exact == 'no'">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Occupation + Income -->
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label>Occupation</label>
+                                <input type="text" name="occupation" class="form-control"
+                                       t-att-value="beneficiary.occupation or ''"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Income</label>
+                                <input type="number" name="income" class="form-control"
+                                       t-att-value="beneficiary.income" required="required"/>
+                            </div>
+                        </div>
+
+                        <!-- Phone + Email -->
+                        <div class="row mt-3">
+                            <div class="col-lg-6">
+                                <label>Phone</label>
+                                <input type="text" name="phone" class="form-control"
+                                       t-att-value="beneficiary.phone or ''"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Email</label>
+                                <input type="email" name="email" class="form-control"
+                                       t-att-value="beneficiary.email or ''"/>
+                            </div>
+                        </div>
+
+                        <div class="card-footer" style="padding: 20px; text-align: right;">
+                            <button type="button" class="btn btn-outline-primary"
+                                    onclick="location.href='/portal/registration/individual';">
+                                Cancel
+                            </button>
+                            <button id="beneficiary_back" type="button" class="btn btn-outline-primary me-2"
+                                    onclick="document.getElementById('page2').style.display='none'; document.getElementById('page1').style.display='block';">
+                                Back
+                            </button>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </xpath>
+
+    <!-- JS - place it after demographic (same as create) -->
+    <xpath expr="//div[@id='demographic']" position="after">
+        <script type="text/javascript" src="/farmer_agent_portal/static/src/js/individual_form.js"/>
+    </xpath>
+
+</template>
+</odoo>

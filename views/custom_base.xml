@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the main portal layout template -->
+    <template id="custom_portal_base" inherit_id="g2p_agent_portal_base.base">
+
+        <!-- ============================================= -->
+        <!-- HEADER CUSTOMIZATIONS                         -->
+        <!-- ============================================= -->
+
+        <!-- 1. Completely replace the logo link (prevents old # src from staying) -->
+             <!-- Change Header Logo -->
+<!--             <xpath expr="//img[contains(@class,'main-logo')]" position="attributes">-->
+<!--               <attribute name="src">-->
+<!--                    /farmer_agent_portal/static/src/img/logo_image.png-->
+<!--               </attribute>-->
+<!--               <attribute name="style">-->
+<!--                   height:60px; width:auto;-->
+<!--               </attribute>-->
+<!--             </xpath>-->
+
+        <!-- Hide the search box by adding invisible attribute -->
+        <xpath expr="//div[@class='search-box']" position="replace">
+        </xpath>
+
+        <!-- 2. Replace language dropdown with only 3 languages -->
+        <xpath expr="//div[@class='dropdown-menu' and @aria-labelledby='language-dropdown-button']" position="replace">
+            <div class="dropdown-menu" aria-labelledby="language-dropdown-button">
+                <!-- English (default/active) -->
+                <a class="dropdown-item active"
+                   href="/website/lang/en?r=/portal"
+                   data-url_code="en">
+                    <span>English</span>
+                </a>
+
+                <!-- Sinhala -->
+                <a class="dropdown-item"
+                   href="/website/lang/si?r=/portal"
+                   data-url_code="si">
+                    <span>සිංහල</span>
+                </a>
+
+                <!-- Tamil -->
+                <a class="dropdown-item"
+                   href="/website/lang/ta?r=/portal"
+                   data-url_code="ta">
+                    <span>தமிழ்</span>
+                </a>
+            </div>
+        </xpath>
+
+        <!-- ============================================= -->
+        <!-- FOOTER CUSTOMIZATIONS                         -->
+        <!-- ============================================= -->
+
+        <!-- 3. Replace the list of footer links -->
+        <xpath expr="//ul[@class='list-container']" position="replace">
+            <ul class="list-container">
+                <li class="nav-item">
+                    <a class="nav-link link"
+                       aria-current="page"
+                       href="/portal/aboutus">
+                        About Us
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link"
+                       href="/portal/contactus">
+                        Contact Us
+                    </a>
+                </li>
+                <!-- Optional extra links - remove if not wanted -->
+                <li class="nav-item">
+                    <a class="nav-link link"
+                       href="/portal/otherpage">
+                        Others
+                    </a>
+                </li>
+                <!-- "Others" is intentionally NOT included = removed -->
+            </ul>
+        </xpath>
+
+        <!-- 4. Update copyright text -->
+        <xpath expr="//div[@class='copyright']/p" position="replace">
+            <p>© 2023 National Social Benefits Portal. All rights reserved.</p>
+        </xpath>
+
+        <!-- 5. Change Footer Logo -->
+<!--        <xpath expr="//footer//img" position="attributes">-->
+<!--             <attribute name="src">-->
+<!--               /farmer_agent_portal/static/src/img/logo_image.png-->
+<!--             </attribute>-->
+<!--              <attribute name="style">-->
+<!--                 height:60px; width:auto;-->
+<!--              </attribute>-->
+<!--        </xpath>-->
+
+    </template>
+
+</odoo>

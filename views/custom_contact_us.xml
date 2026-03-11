@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="custom_contact_us" inherit_id="g2p_agent_portal_base.contact_us_page">
+
+        <!-- Optional: Change page title (browser tab / main heading) -->
+        <xpath expr="//t[@t-set='title']" position="replace">
+            <t t-set="title">Contact Us | Sri Lanka Registration Portal</t>
+        </xpath>
+
+        <!-- Replace the main content area -->
+        <xpath expr="//div[@class='profile-container']" position="replace">
+            <div class="profile-container text-center py-5">
+                <!-- Keep the under-construction image -->
+                <img
+                    src="/custom_agent_portal/static/src/img/page_under_construction.png"
+                    alt="Contact Us - Under Construction!"
+                    style="max-width: 300px; margin-bottom: 30px;"
+                />
+
+                <h1>Page Under Construction!</h1>
+                <p class="lead">
+                    Our team is working hard to bring you the Contact Us page soon.<br/>
+                    Please check back later or reach us via other channels.
+                </p>
+            </div>
+        </xpath>
+
+    </template>
+
+</odoo>

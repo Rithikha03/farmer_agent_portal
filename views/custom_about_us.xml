@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_about_us" inherit_id="g2p_agent_portal_base.about_us_page">
+        <xpath expr="//div[@class='profile-container']" position="replace">
+            <div class="profile-container">
+                <img src="/custom_agent_portal/static/src/img/page_under_construction.png" alt="About Us Image"/>
+                <div class="text-center py-5">
+<!--                    <h1 class="display-5 fw-bold">About Our Agent Portal</h1>-->
+                    <p class="lead text-muted">
+                       Welcome to the Registration Portal
+                   </p>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
+
+

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_profile" inherit_id="g2p_agent_portal_base.profile_page">
+        <xpath expr="//div[@class='current-partner-container']//div[@class='s_website_form_rows']" position="inside">
+           <div class="row mt-3">
+      <div class="col-lg-6">
+        <div class="s_website_form_field">
+            <label class="s_website_form_label">
+                <span class="s_website_form_label_content" style="color: #666666;">Address</span>
+            </label>
+            <div class="beneficiary-value" style="white-space: pre-line;">
+                <t t-if="current_partner.street">
+                    <t t-out="current_partner.street"/><br/>
+                </t>
+                <t t-if="current_partner.street2">
+                    <t t-out="current_partner.street2"/><br/>
+                </t>
+                <t t-if="current_partner.city">
+                    <t t-out="current_partner.city"/><t t-if="current_partner.state_id or current_partner.zip">, </t>
+                </t>
+                <t t-if="current_partner.state_id">
+                    <t t-out="current_partner.state_id.name"/>
+                    <t t-if="current_partner.zip"> </t>
+                </t>
+                <t t-if="current_partner.zip">
+                    <t t-out="current_partner.zip"/><br/>
+                </t>
+                <t t-if="current_partner.country_id">
+                    <t t-out="current_partner.country_id.name"/>
+                </t>
+                <t t-if="not (current_partner.street or current_partner.street2 or current_partner.city or current_partner.state_id or current_partner.zip or current_partner.country_id)">
+                    —
+                </t>
+            </div>
+        </div>
+    </div>
+
+<!--                <div class="col-lg-6">-->
+<!--                    <div class="s_website_form_field">-->
+<!--                        <label class="s_website_form_label">-->
+<!--                            <span class="s_website_form_label_content" style="color: #666666;">District / Region</span>-->
+<!--                        </label>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+
+        </xpath>
+
+        <xpath expr="//t[@t-set='title']" position="replace">
+            <t t-set="title">My Agent Profile | Registration Portal</t>
+        </xpath>
+
+    </template>
+
+</odoo>

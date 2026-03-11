@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="custom_login_page"
+              inherit_id="g2p_agent_portal_base.login_page">
+
+        <!-- 1. Change logo source (fix the empty src="#") -->
+<!--        <xpath expr="//img[@class='logo']" position="attributes">-->
+<!--            <attribute name="src">/your_module/static/src/img/custom_logo.png</attribute>-->
+<!--            <attribute name="alt">Custom Portal Logo</attribute>-->
+<!--        </xpath>-->
+
+        <!-- 2. Change placeholder text -->
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Enter your email or mobile number</attribute>
+        </xpath>
+
+<!--        &lt;!&ndash; 3. Customize login button (e.g. different class/color) &ndash;&gt;-->
+<!--        <xpath expr="//button[@type='submit']" position="attributes">-->
+<!--            <attribute name="class" add="btn-success" separator=" "/>  &lt;!&ndash; instead of btn-primary &ndash;&gt;-->
+<!--        </xpath>-->
+
+        <!-- 4. Add something below the form, e.g. extra help link -->
+<!--        <xpath expr="//div[@class='login-bottom-text']" position="inside">-->
+<!--            <br/>-->
+<!--            <small>Contact support: support@yourcompany.com</small>-->
+<!--        </xpath>-->
+
+<!--        &lt;!&ndash; 5. Optional: Change background or add custom class &ndash;&gt;-->
+<!--        <xpath expr="//t[@t-set='body_classname']" position="replace">-->
+<!--            <t t-set="body_classname" t-value="'bg-light custom-bg'"/>-->
+<!--        </xpath>-->
+
+    </template>
+
+</odoo>
